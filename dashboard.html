@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>Dashboard</h1>
+
+    <h2 id="welcome"></h2>
+
+    <button onclick="logout()">Logout</button>
+
+  </div>
+
+  <script>
+    // PROTECTION (if not logged in, redirect to login)
+    let user = localStorage.getItem("username");
+
+    if (!user) {
+      window.location.href = "index.html";
+    } else {
+      document.getElementById("welcome").innerText = "Welcome, " + user + "!";
+    }
+
+    function logout() {
+      localStorage.removeItem("username");
+      localStorage.removeItem("password");
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>
