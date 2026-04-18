@@ -65,7 +65,7 @@ function login() {
 
     setTimeout(() => {
       window.location.href = "dashboard.html";
-    }, 1000);
+    }, 1500);
 
   } else {
     document.getElementById("message").style.color = "red";
